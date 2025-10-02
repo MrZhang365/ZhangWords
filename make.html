@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+    说明：这个文件很简陋，是我在学校花了30min写出来的产物，简陋一些很正常
+-->
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no"/>
+        <meta name="renderer" content="webkit"/>
+        <title>小张单词助手放映文件转换器</title>
+    </head>
+    <body>
+        <h1>选择单词表文件</h1>
+        <input type="file" accept=".txt" id="en" />
+        <h1>选择翻译表文件</h1>
+        <input type="file" accept=".txt" id="cn" />
+        <br />
+        <button type="button" id="start">开始转换</button>
+        <a id="save" href="javascript:;" style="display: none;"></a>
+        <script>
+            function $(id) {
+                return document.getElementById(id)
+            }
+            function readFile(file, asBin = false) {
+                return new Promise((res, rej) => {
+                    let reader = new FileReader()
+                    reader.onload = () => res(reader.result)
+                    reader.onerror = err => rej(err)
+                    if (!asBin) reader.readAsText(file)
+                    else reader.readAsArrayBuffer(file)
+                })
+            }
+            async function start() {
+                let en = $('en')
+                let cn = $('cn')
+
+                if (!en.files[0] || !en.files[0]) return alert(`未选择文件`)
+                let enc = []
+                let cnc = []
+                
+                try {
+                    let temp1 = (await readFile(en.files[0])).replaceAll('\r', '').toLowerCase()
+                    let temp2 = (await readFile(cn.files[0])).replaceAll('\r', '')
+
+                    if (confirm('以下文本是否乱码？\n' + temp2.slice(0, 9))) {
+                        // 以我的技术水平，我无法实现这些文本编码的转换
+                        // 所以请自行转换为UTF-8
+                        return alert('文本编码不正确 请联系开发者解决')
+                    }
+
+                    enc = temp1.split('\n')
+                    cnc = temp2.split('\n')
+                } catch(err) {
+                    console.error(err)
+                    return alert('未知错误 请检查文件')
+                }
+
+                enc = enc.map(t => t.trim())
+                cnc = cnc.map(t => t.trim())
+
+                enc = enc.filter(t => !!t.trim())
+                cnc = cnc.filter(t => !!t.trim())
+
+                if (enc.length !== cnc.length) return alert('单词和翻译的数量不匹配')
+
+                let output = []
+                enc.forEach((t, i) => output.push([t, cnc[i]]))
+                let blob = new Blob([JSON.stringify(output)], { type: 'application/json; charset=utf-8' })
+                let url = URL.createObjectURL(blob)
+
+                $('save').href = url
+                $('save').download = 'output.json'
+                $('save').click()
+            }
+
+            $('start').onclick = () => start()
+        </script>
+    </body>
+</html>

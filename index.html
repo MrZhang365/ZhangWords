@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="mdui-theme-auto">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no"/>
+        <meta name="renderer" content="webkit"/>
+
+        <link rel="stylesheet" href="lib/mdui.css" />
+        <script src="lib/mdui.global.js"></script>
+
+        <link rel="stylesheet" href="style.css" />
+
+        <title>小张单词助手</title>
+    </head>
+    <body>
+        <div class="mdui-prose" id="player">
+            <h1 id="english">小张单词助手</h1>
+            <p id="chinese">
+                当前没有正在放映的内容 请点击加载按钮来放映
+            </p>
+        </div>
+        <div id="menu">
+            <mdui-button id="back" variant="outlined">上一步</mdui-button> <mdui-button id="next" variant="filled">下一步</mdui-button>
+            <br />
+            <mdui-button id="dispatcher-btn" variant="tonal">单词调度员</mdui-button> <mdui-button id="size-btn" variant="tonal">字号调整</mdui-button>
+            <br />
+            <mdui-button id="load" variant="tonal">加载...</mdui-button>
+            <br />
+            <mdui-button id="about" variant="tonal">关于...</mdui-button>
+        </div>
+        <input type="file" id="file-select" accept=".json" style="display: none;" />
+        <mdui-dialog
+            id="size"
+            close-on-overlay-click
+            headline="调整字体大小"
+            description="拖动滑块以调整"
+        >
+            <p>单词字号</p>
+            <mdui-slider id="english-size" min="10" max="120"></mdui-slider>
+            <br />
+            <p>翻译字号</p>
+            <mdui-slider id="chinese-size" min="10" max="120"></mdui-slider>
+        </mdui-dialog>
+        <mdui-dialog
+            id="dispatcher"
+            close-on-overlay-click
+            headline="单词调度员"
+            description="调整单词顺序"
+        >
+            <!--我个人对火车比较感兴趣 所以这里设计一个“调度员”-->
+            <h4>放映进度</h1>
+            <mdui-linear-progress id="progress"></mdui-linear-progress><span id="progress-text">Loading...</span><br />
+            <h4>下个单词长度</h4>
+            <mdui-radio-group id="diff-mode" value="min">
+                <mdui-radio value="min">不少于</mdui-radio>
+                <mdui-radio value="max">不超过</mdui-radio>
+            </mdui-radio-group>
+            <mdui-slider id="word-len" min="1" max="20"></mdui-slider>
+            <mdui-button id="sort" variant="filled" full-width>开始调度</mdui-button>
+        </mdui-dialog>
+        <script src="script.js"></script>
+    </body>
+</html>
